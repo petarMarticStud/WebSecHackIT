@@ -1,0 +1,16 @@
+/* Ganze Seite: dunkler Hintergrund, helle Schrift */
+body {
+    background-color: #0d1117;
+    color: #e6edf3;
+    font-family: system-ui, sans-serif;
+    max-width: 700px;      /* Inhalt nicht zu breit */
+    margin: 40px auto;     /* oben/unten 40px, links/rechts automatisch = zentriert */
+    padding: 0 16px;       /* Abstand zum Rand auf kleinen Bildschirmen */
+    line-height: 1.6;      /* Zeilenabstand, besser lesbar */
+}
+
+/* Überschrift in Grün mit Monospace-Schrift */
+h1 {
+    color: #3fb950;
+    font-family: Consolas, monospace;
+}

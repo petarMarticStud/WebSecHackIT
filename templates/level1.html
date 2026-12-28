@@ -1,36 +1,25 @@
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Level 1</title>
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}"
-    />
-  </head>
-  <body>
-    <h1>Level 1: Der Tresor</h1>
-    <p>
-      Der Tresor ist mit einem Passwort gesichert. Ob das wirklich sicher ist?
-    </p>
+{% extends "base.html" %}
 
-    <input type="password" id="pw" />
-    <button onclick="checkLevel()">Öffnen</button>
-    <p id="error" hidden>Falsches Passwort.</p>
+{% block title %}Level 1{% endblock %}
 
-    <script>
-      function checkLevel() {
-        var pwd = "quelle123";
-        var userInput = document.getElementById("pw").value;
+{% block content %}
+  <h1>Level 1: Der Tresor</h1>
+  <p>Der Tresor ist mit einem Passwort gesichert. Ob das wirklich sicher ist?</p>
 
-        if (userInput === pwd) {
-          alert("Richtig! Du hast die Sicherheitslücke gefunden.");
-          window.location.href = "/tresor/offen";
-        } else {
-          document.getElementById("error").hidden = false;
-        }
+  <input type="password" id="pw" />
+  <button onclick="checkLevel()">Öffnen</button>
+  <p id="error" hidden>Falsches Passwort.</p>
+
+  <script>
+    function checkLevel() {
+      var pwd = "quelle123";
+      var userInput = document.getElementById("pw").value;
+
+      if (userInput === pwd) {
+        window.location.href = "/tresor/offen";
+      } else {
+        document.getElementById("error").hidden = false;
       }
-    </script>
-  </body>
-</html>
+    }
+  </script>
+{% endblock %}

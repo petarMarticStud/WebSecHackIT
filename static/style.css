@@ -1,16 +1,117 @@
-/* Ganze Seite: dunkler Hintergrund, helle Schrift */
-body {
-    background-color: #0d1117;
-    color: #e6edf3;
-    font-family: system-ui, sans-serif;
-    max-width: 700px;      /* Inhalt nicht zu breit */
-    margin: 40px auto;     /* oben/unten 40px, links/rechts automatisch = zentriert */
-    padding: 0 16px;       /* Abstand zum Rand auf kleinen Bildschirmen */
-    line-height: 1.6;      /* Zeilenabstand, besser lesbar */
+/* ---------- Farben an einer Stelle (CSS-Variablen) ---------- */
+:root {
+  --bg: #0d1117;          /* Seitenhintergrund */
+  --surface: #161b22;     /* Karten, Kopfzeile */
+  --border: #30363d;      /* Rahmen */
+  --text: #e6edf3;        /* Haupttext */
+  --muted: #8b949e;       /* Nebentext */
+  --accent: #3fb950;      /* Hacker-Grün */
+  --link: #58a6ff;
+  --error: #f85149;
+  --mono: "Cascadia Code", Consolas, monospace;
 }
 
-/* Überschrift in Grün mit Monospace-Schrift */
+* {
+  box-sizing: border-box; /* Breite inkl. Padding/Rahmen rechnen */
+}
+
+/* ---------- Grundlayout ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;               /* mindestens Bildschirmhöhe */
+  display: flex;
+  flex-direction: column;          /* Header, Main, Footer untereinander */
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  padding: 16px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Inhalt als zentrierte Karte */
+main {
+  width: calc(100% - 32px);        /* auf dem Handy etwas Rand lassen */
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+footer {
+  margin-top: auto;                /* schiebt den Footer ganz nach unten */
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Text ---------- */
 h1 {
-    color: #3fb950;
-    font-family: Consolas, monospace;
+  margin-top: 0;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 28px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Formular ---------- */
+input {
+  padding: 10px 14px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 16px;
+}
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.25); /* weicher Leuchtrand */
+}
+
+button {
+  padding: 10px 20px;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.15s;        /* sanfter Übergang */
+}
+button:hover {
+  filter: brightness(1.15);
+}
+
+#error {
+  padding: 10px 14px;
+  color: var(--error);
+  background: rgba(248, 81, 73, 0.1);
+  border: 1px solid rgba(248, 81, 73, 0.4);
+  border-radius: 6px;
 }

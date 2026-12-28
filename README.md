@@ -7,7 +7,18 @@ Jedes Level enthält eine typische Schwachstelle, die man finden und ausnutzen m
 
 ## Voraussetzungen
 
-- Python 3.10 oder neuer (keine zusätzlichen Pakete nötig)
+- Python 3.10 oder neuer
+
+## Starten
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
+
+Dann im Browser öffnen: http://127.0.0.1:5000
 
 ## Status
 

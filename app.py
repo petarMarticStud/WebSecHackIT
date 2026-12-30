@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -25,6 +25,16 @@ def robots():
 @app.route('/admin-geheim')
 def admin_geheim():
     return render_template('success2.html')
+
+@app.route('/shop', methods=['GET', 'POST'])
+def shop():
+    if request.method == 'POST':
+        preis = int(request.form.get('preis'))
+        if preis <= 10:
+            return render_template('success3.html')
+        else:
+            return render_template('level3.html', error='Nicht genug Geld!')
+    return render_template('level3.html')
 
 if __name__ == '__main__':
     app.run(debug=True)

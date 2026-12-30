@@ -1,5 +1,5 @@
 import base64
-
+import sqlite3
 from flask import Flask, make_response, render_template, request
 
 app = Flask(__name__)
@@ -13,6 +13,14 @@ BENUTZER = {
     6: {'name': 'emma', 'notiz': 'Meeting um 10 Uhr.'},
     7: {'name': 'gast', 'notiz': 'Nichts Spannendes hier.'},
 }
+
+def datenbank():
+    db = sqlite3.connect(':memory:')
+    db.execute("CREATE TABLE benutzer (name TEXT, passwort TEXT)")
+    db.execute("INSERT INTO benutzer VALUES ('admin', 'x9$kL2!pQ')")
+    return db
+
+
 
 @app.route('/')
 def index():
@@ -72,6 +80,23 @@ def profil():
     if benutzer_id == 1:
         return render_template('success5.html')
     return render_template('level5.html', benutzer=benutzer, benutzer_id=benutzer_id)
+
+
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        name = request.form.get('name')
+        passwort = request.form.get('passwort')
+        abfrage = f"SELECT * FROM benutzer WHERE name = '{name}' AND passwort = '{passwort}'"
+        ergebnis = datenbank().execute(abfrage).fetchone()
+
+        if ergebnis:
+            return render_template('success6.html')
+        return render_template('level6.html', error='Login fehlgeschlagen.', abfrage=abfrage)
+    
+    return render_template('level6.html')
+
 
 if __name__ == '__main__':
     app.run(debug=True)

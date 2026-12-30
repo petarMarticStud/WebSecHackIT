@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Level 3{% endblock %}
+
+{% block content %}
+  <h1>Level 3: Der Shop</h1>
+  <p>Dein Guthaben: 10 €. Das geheime Ticket kostet 1000 €.</p>
+  <form method="post">
+    <input type="hidden" name="preis" value="1000" />
+    <button>Kaufen</button>
+  </form>
+  {% if error %}
+    <p id="error">{{ error }}</p>
+  {% endif %}
+{% endblock %}

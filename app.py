@@ -1,4 +1,6 @@
-from flask import Flask, render_template, request
+import base64
+
+from flask import Flask, make_response, render_template, request
 
 app = Flask(__name__)
 
@@ -35,6 +37,19 @@ def shop():
         else:
             return render_template('level3.html', error='Nicht genug Geld!')
     return render_template('level3.html')
+
+@app.route('/bereich')
+def bereich():
+    cookie = request.cookies.get('rolle')
+    if cookie is None:
+        antwort = make_response(render_template('level4.html', rolle='gast'))
+        antwort.set_cookie('rolle', base64.b64encode(b'gast').decode())
+        return antwort
+    rolle = base64.b64decode(cookie).decode()
+    if rolle == 'admin':
+        return render_template('success4.html')
+    
+    return render_template('level4.html', rolle=rolle)
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -4,6 +4,16 @@ from flask import Flask, make_response, render_template, request
 
 app = Flask(__name__)
 
+BENUTZER = {
+    1: {'name': 'admin', 'notiz': 'Server-Passwort: hunter2'},
+    2: {'name': 'anna', 'notiz': 'Urlaub ab Montag.'},
+    3: {'name': 'ben', 'notiz': 'Pizza bestellen nicht vergessen.'},
+    4: {'name': 'clara', 'notiz': 'Passwort vergessen... schon wieder.'},
+    5: {'name': 'david', 'notiz': 'Wer ist eigentlich Nr. 1?'},
+    6: {'name': 'emma', 'notiz': 'Meeting um 10 Uhr.'},
+    7: {'name': 'gast', 'notiz': 'Nichts Spannendes hier.'},
+}
+
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -48,8 +58,20 @@ def bereich():
     rolle = base64.b64decode(cookie).decode()
     if rolle == 'admin':
         return render_template('success4.html')
-    
     return render_template('level4.html', rolle=rolle)
+
+@app.route('/profil')
+def profil():
+    try:
+        benutzer_id = int(request.args.get('id', '7'))
+    except ValueError:
+        return render_template('level5.html', error='Ungültige ID.')
+    benutzer = BENUTZER.get(benutzer_id)
+    if benutzer is None:
+        return render_template('level5.html', error='Benutzer nicht gefunden.')
+    if benutzer_id == 1:
+        return render_template('success5.html')
+    return render_template('level5.html', benutzer=benutzer, benutzer_id=benutzer_id)
 
 if __name__ == '__main__':
     app.run(debug=True)

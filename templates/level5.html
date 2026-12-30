@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Level 5{% endblock %}
+
+{% block content %}
+  <h1>Level 5: Das Profil</h1>
+  <p>Willkommen in deinem Profil! Jeder Benutzer hat seine eigene Nummer.</p>
+  {% if benutzer %}
+    <p>Benutzer-Nr.: {{ benutzer_id }}</p>
+    <p>Benutzer:<strong>{{ benutzer.name }}</strong></p>
+    <p>Notiz: {{ benutzer.notiz }}</p>
+  {% else %}
+    <p id="error">{{ error }}</p>
+  {% endif %}
+{% endblock %}
